@@ -26,9 +26,15 @@ CASES = [
     ("Đáp số: +12", "12", False),
     ("Đáp số: 12 ", "12", False),
     ("  Đáp số: 12", "12", False),
+    ("Đáp số: 100 - 42", "42", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": "Biểu thức chưa tính xong sau nhãn Đáp số (100 - 42 có giá trị 58 nhưng số cuối là 42 nên weak_verifier nhận nhầm 1.0, còn C1 từ chối).",
+    "text": "Đáp số: 100 - 42",
+    "answer": "42",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
